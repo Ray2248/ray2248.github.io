@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#131a16" />
+    <meta name="description" content="雾隐 MISTWOOD，莫干山云雾深处的独栋山野木屋。向下滚动，走入雾中的森林。" />
+    <title>雾隐 MISTWOOD · 莫干山林间度假村</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23243229'/%3E%3Cpath d='M4 35L19 10L34 35M22 35L32 18L43 35M8 39H40' stroke='ivory' fill='none' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./src/style.css">
+    <script>
+      if (location.protocol === 'file:' && document.querySelector('link[href="./src/style.css"]')) {
+        location.replace('./dist/index.html')
+      }
+    </script>
+  </head>
+  <body>
+    <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="emblem" viewBox="0 0 66 56">
+        <circle cx="40" cy="11" r="5"/>
+        <path d="M2 42 25 5l22 36M12 42l13-22 13 22M22 42l5-9 6 9M37 24l6-8 18 26M45 34l-3-5m5 0 7 13M2 47h60M11 52h42"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2.5 12h18.7M14 4.8l7.2 7.2-7.2 7.2"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5M5.5 5.5h13v13"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="undo" viewBox="0 0 24 24"><path d="m3 10 0-7M3 10h7m-7 0a9 9 0 1 1 1.7 8"/></symbol>
+    </svg>
+    <main>
+      <div id="stage">
+        <div id="world" aria-hidden="true">
+          <div id="day" class="photo"></div>
+          <div id="suite" class="photo"></div>
+          <div id="trail" class="photo">
+            <div id="walker"></div>
+          </div>
+          <div id="night" class="photo"></div>
+          <div class="shade"></div>
+          <div id="pollen"></div>
+          <div id="hall">
+            <div class="backup"></div>
+            <canvas id="space"></canvas>
+          </div>
+          <div id="entity" class="photo"></div>
+          <div id="lens"></div>
+          <div id="noise"></div>
+          <div id="tear"></div>
+        </div>
+        <header>
+          <button class="logo" aria-label="雾隐首页" data-go="0">
+            <svg><use href="#emblem"/></svg>
+            <span>雾隐<small>MISTWOOD</small></span>
+          </button>
+          <nav aria-label="主导航">
+            <button data-go="0" aria-current="page">首页</button>
+            <button data-go="1">山野木屋</button>
+            <button data-go="2">林间体验</button>
+            <button data-open="guide">入住指南</button>
+          </nav>
+          <button class="book" data-open="booking">立即预订<svg><use href="#diagonal"/></svg></button>
+          <button class="mobileMenu round" aria-label="打开菜单" data-open="menu"><span></span></button>
+        </header>
+        <button id="sound" class="round" aria-label="开启环境音" aria-pressed="false" title="开启环境音">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </button>
+        <article class="copy intro">
+          <div class="kicker">MISTWOOD RETREAT</div>
+          <h1>隐入山野，<br>与雾同眠。</h1>
+          <p>在莫干山的云雾深处，独享一间森林木屋。</p>
+          <button class="more" data-go="1">探索木屋<svg><use href="#arrow"/></svg></button>
+        </article>
+        <article class="copy suite">
+          <div class="kicker">THE CABIN &nbsp; / &nbsp; 07</div>
+          <h2>一扇窗，<br>一整片森林。</h2>
+          <p>独栋尖顶木屋<span class="sep">·</span>68 m²<span class="sep">·</span>私享观景露台</p>
+          <button class="more" data-open="room">查看房型<svg><use href="#diagonal"/></svg></button>
+        </article>
+        <article class="copy trail">
+          <div class="kicker">FOREST WALK</div>
+          <h2>循着松香，<br>走进雾里。</h2>
+          <p>沿着木栈道向前，听山雀和溪水的声音。</p>
+          <button class="more" data-go="3.02">沿小径前行<svg><use href="#arrow"/></svg></button>
+        </article>
+        <article class="copy warning">
+          <div class="kicker">FOREST WALK &nbsp; / &nbsp; 19:17</div>
+          <h2>如果有人<br>叫你的名字，</h2>
+          <p>不要回头。</p>
+        </article>
+        <article class="copy dark">
+          <div class="kicker"><b></b>03:17 AM &nbsp; / &nbsp; CABIN 07</div>
+          <h2>你记得<br>关了灯。</h2>
+          <p>门从里面锁上了。</p>
+        </article>
+        <div id="foot">
+          <button class="location" data-open="guide" aria-label="查看位置和入住指南">
+            <svg><use href="#pin"/></svg>浙江 · 莫干山
+            <span>30°36′ N &nbsp; 119°52′ E</span>
+          </button>
+          <div class="selector">
+            <div class="index"><span id="number">01</span><span class="track"><i></i></span><span>03</span></div>
+            <button class="round prev" aria-label="上一景"><svg><use href="#arrow"/></svg></button>
+            <button class="round next" aria-label="下一景"><svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div id="record" aria-hidden="true"><span><b></b>REC</span><span id="timecode">03:17:01</span></div>
+        <button id="down" aria-label="向下滚动">
+          <span>向下滚动</span><i></i>
+        </button>
+        <div id="subtitle" aria-live="polite"></div>
+        <button class="again" data-go="0"><svg><use href="#undo"/></svg>离开木屋</button>
+      </div>
+      <div id="journey" aria-hidden="true"></div>
+    </main>
+    <dialog id="sheet" aria-labelledby="sheetTitle">
+      <div class="sheetBody">
+        <button class="round dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+        <div class="kicker">MISTWOOD RETREAT</div>
+        <h2 id="sheetTitle"></h2>
+        <div id="content"></div>
+      </div>
+    </dialog>
+    <template id="menu">
+      <div class="links">
+        <button data-go="0">首页</button>
+        <button data-go="1">山野木屋</button>
+        <button data-go="2">林间体验</button>
+        <button data-open="guide">入住指南</button>
+        <button data-open="booking">立即预订 ↗</button>
+      </div>
+    </template>
+    <template id="room">
+      <div class="inset"></div>
+      <p>一栋只接待一组住客的双层木屋。推开落地窗，就能从露台看见整座山谷。阁楼上是一张 1.8 米双人床，床头正对日出的方向。</p>
+      <dl>
+        <dt>面积</dt><dd>68 m²，含独立露台</dd>
+        <dt>入住</dt><dd>1 至 2 位成人</dd>
+        <dt>配套</dt><dd>浴缸、地暖、手冲咖啡、双人早餐</dd>
+      </dl>
+      <button class="action" data-open="booking">预订木屋 · ¥ 1,280 / 晚<svg><use href="#diagonal"/></svg></button>
+    </template>
+    <template id="guide">
+      <dl>
+        <dt>位置</dt><dd>浙江省湖州市德清县 · 莫干山</dd>
+        <dt>抵达</dt><dd>从德清站乘车约 45 分钟。抵达山脚后，由管家开车接您上山。</dd>
+        <dt>入住</dt><dd>当日 15:00 至 20:00</dd>
+        <dt>退房</dt><dd>离店当日 12:00 前</dd>
+        <dt>早餐</dt><dd>每日 08:00 至 10:00 送至木屋</dd>
+        <dt>步道</dt><dd>木栈道全长 1.8 公里。日落后山里容易起雾，请在天黑前返回木屋。</dd>
+      </dl>
+      <button class="action" data-go="2">看看林间步道<svg><use href="#arrow"/></svg></button>
+    </template>
+    <template id="booking">
+      <form>
+        <p>07 号 · 云杉木屋 <span class="sep">/</span> ¥ 1,280 每晚</p>
+        <div class="dates">
+          <label>入住日期<input name="arrival" type="date" required></label>
+          <label>退房日期<input name="departure" type="date" required></label>
+        </div>
+        <label>入住人数
+          <select name="guests"><option value="1">1 位住客</option><option value="2">2 位住客</option></select>
+        </label>
+        <div class="summary"><span id="nights"></span><output></output></div>
+        <button class="action">领取入住凭证<svg><use href="#arrow"/></svg></button>
+        <small>虚构民宿体验，凭证仅在本页生成，不涉及付款或真实预订。</small>
+      </form>
+    </template>
+    <template id="pass">
+      <p>您已取得 07 号木屋的电子钥匙。</p>
+      <dl>
+        <dt>入住</dt><dd class="from"></dd>
+        <dt>离店</dt><dd class="to"></dd>
+        <dt>人数</dt><dd class="people"></dd>
+      </dl>
+      <p>房间钥匙只有一把，请随身保管。</p>
+      <button class="action" data-go="1">走进木屋<svg><use href="#arrow"/></svg></button>
+      <button class="change" data-open="booking">修改日期或人数</button>
+    </template>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
